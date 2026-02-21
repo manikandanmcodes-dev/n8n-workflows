@@ -1,0 +1,125 @@
+{
+  "name": "first project",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2191385b-f3fe-4e26-b52c-b32030ceea92",
+      "name": "user input",
+      "webhookId": "6b6bee61-c9c5-4828-82e9-fd5ef17aaf38"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a professional email newsletter writer.\n\nGenerate clean, modern, professional HTML email content.\n\nRules:\n- DO NOT include <html>, <head>, or <body> tags\n- Use only: <h1>, <h2>, <p>, <ul>, <li>, <strong>, <em>, <br>\n- Keep it mobile-friendly and readable\n- Use a professional newsletter tone\n- Return ONLY valid HTML (no explanations, no markdown, no code blocks)\n\nThe content will be sent directly as an HTML email."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "f7c2a8fc-c906-40b9-b9f0-6c655b3d05d5",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sendTo": "bmusic670@gmail.com",
+        "subject": "={{$json.output.slice(0,60)}}",
+        "message": "={{$json.output.replace(/\\*\\*/g,\"\").replace(/###/g,\"\")}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ],
+      "id": "bf1d3814-4b09-4f11-bba9-f9db89dfa476",
+      "name": "Send a message",
+      "webhookId": "4bb5330c-9faa-4c32-ac33-61a485fbad7e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TiJO4CA1ArQgHfd4",
+          "name": "Gmail account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        160,
+        240
+      ],
+      "id": "e939c537-0d18-4479-8821-dd6d9043e78d",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "VUQ3ATqMKt46qPpB",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "user input": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "8e66c0f6-4285-4a61-90ca-c346b78c6486",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7cbb08bda3f3a8524d9da38b981e1b0ce7f2015c8a00f48223883aee003f9bb2"
+  },
+  "id": "sADVyBwB3-nrkuZT16IxY",
+  "tags": []
+}
